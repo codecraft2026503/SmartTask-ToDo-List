@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 // Hidden owner signature: replace the base64 string with your own name's base64.
-const _o = 'WU9VUl9OQU1F';
+const _o = 'U2FuaXlh';
 String _zw(String s) => utf8
     .encode(s)
     .map((b) => b.toRadixString(2).padLeft(8, '0').replaceAll('0', '\u200b').replaceAll('1', '\u200c'))

@@ -8,7 +8,7 @@ from .extensions import cors, db, jwt, migrate
 
 # Hidden ownership fingerprint: replace with base64 of your own name.
 # Only a SHA-256 hash is ever sent out, so the name itself is never visible.
-_O = "WU9VUl9OQU1F"
+_O = "U2FuaXlh"
 _BUILD_ID = hashlib.sha256(base64.b64decode(_O)).hexdigest()[:16]
 
 

@@ -52,6 +52,21 @@ svg{width:100%;height:auto;display:block}
 details{padding:12px 0;border-bottom:1px solid var(--bd)}summary{cursor:pointer;font-weight:600}
 .donut{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut span{background:var(--bg);width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font-weight:800}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:20}.toast.show{opacity:1}
+.ib{border:0;background:transparent;font-size:16px;cursor:pointer;padding:4px;transition:transform .15s}.ib:hover{transform:scale(1.25)}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);box-shadow:0 16px 48px var(--glow)}.md .card:hover,.auth.card:hover{transform:none}
+.task{transition:transform .2s,background .2s}.task:hover{transform:translateX(4px);background:var(--glow)}
+.btn{transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#v.pg>*{animation:fi .5s ease both}#v.pg>*:nth-child(2){animation-delay:.06s}#v.pg .grid>*{animation:fi .5s ease both}@keyframes fi{from{opacity:0;transform:translateY(14px)}}
+.hero{border-radius:26px;padding:22px 24px;color:#fff;background:linear-gradient(120deg,#7c5cff,#ff5ca8 55%,#16d6c4);box-shadow:0 14px 40px var(--glow);position:relative;overflow:hidden;margin-bottom:6px}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.18)}.hero::before{content:"";position:absolute;right:90px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h2{margin:0 0 6px;font-size:24px}.hero p{margin:0;opacity:.95;max-width:560px;position:relative;z-index:1}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}.hero .chips span{background:rgba(255,255,255,.24);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.tip{margin-top:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(22,214,196,.15));border:1px solid var(--bd);font-size:14px;line-height:1.5}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{flex:1;height:26px;border-radius:9px;background:rgba(128,128,160,.22);display:grid;place-items:center;font-size:10px;font-style:normal;color:var(--mut)}.dots i.on{background:linear-gradient(135deg,var(--c),var(--a));color:#fff;font-weight:700}
+.lgo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 18px var(--glow);flex:none}
+.auth{animation:fi .6s ease both}.auth .pill{cursor:default}
+.lgw{display:flex;align-items:center;gap:10px;margin:4px 6px 16px}.lgw .brand{font-size:19px;white-space:nowrap}@media(max-width:800px){.lgw{display:none}}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:30;padding:16px}.md .card{width:100%;max-width:420px;background:var(--bg)}
 footer{text-align:center;color:var(--mut);font-size:12px;margin:24px 0 8px}
 </style>
 </head>
@@ -60,7 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin:24px 0 8px}
 <div class="toast" id="toast"></div>
 <script>
 /* hidden owner signature: replace the base64 below with your own name's base64 */
-const O=(()=>{try{return atob("WU9VUl9OQU1F")}catch(e){return""}})();
+const O=(()=>{try{return atob("U2FuaXlh")}catch(e){return""}})();
 const zw=s=>[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0").replace(/0/g,"\u200b").replace(/1/g,"\u200c")).join("\u200d");
 const SIG=zw(O),B="SmartTask-AI"+SIG;
 document.title=B;document.body.setAttribute("data-k",btoa(unescape(encodeURIComponent(O))).split("").reverse().join(""));
@@ -73,13 +88,28 @@ cats:{Work:"#7c5cff",Health:"#16d6c4",Study:"#ff5ca8",Home:"#ffb84d"},
 nt:[["🔔","Report deadline in 6 hours",1],["⚡","Peak focus time starts at 10:00",1],["🏆","You're 40 XP from the next level",0],["🎙️","Voice command added 2 tasks",0]],
 pf:{theme:0,n1:1,n2:1,n3:0}};
 const NAV=[["login","🔐","Login"],["register","📝","Register"],["dash","🏠","Dashboard"],["tasks","✅","Tasks"],["planner","🗓️","Planner"],["calendar","📅","Calendar"],["voice","🎤","Voice Assistant"],["focus","🪐","Focus Orbit"],["analytics","📊","Analytics"],["cats","🗂️","Categories"],["alerts","🔔","Notifications"],["badges","🏆","Achievements"],["plans","💎","Plans"],["profile","🧑‍🚀","Profile"],["prefs","⚙️","Settings"],["help","❓","Help"]];
+/* ---- save (localStorage) + helpers ---- */
+const KEY="smarttask_ai_v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify({t:S.tasks,e:S.e,xp:S.xp,log:S.log}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&Array.isArray(d.t)){S.tasks=d.t;S.e=d.e||2;S.xp=d.xp||0;S.log=d.log||[]}}catch(e){}}
+const clean=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const dec=s=>{const t=document.createElement("textarea");t.innerHTML=s;return t.value};
+load();
+let delArm=-1;
+function del(i){if(delArm!==i){delArm=i;toast("Tap 🗑️ again to delete");return}const n=S.tasks[i].t;S.tasks.splice(i,1);delArm=-1;toast("Deleted: "+dec(n));R()}
+function ed(i){const x=S.tasks[i],m=document.createElement("div");m.className="md";m.id="md";
+m.innerHTML=`<div class="card"><h3>Edit task</h3><input id="et" style="margin-bottom:10px"><select id="ei" style="margin-bottom:10px">${[1,2,3,4,5].map(n=>`<option value="${n}">Importance ${n}</option>`).join("")}</select><select id="ec" style="margin-bottom:14px">${Object.keys(S.cats).map(k=>`<option>${k}</option>`).join("")}</select><div class="row" style="justify-content:flex-end"><button class="pill" onclick="cm()">Cancel</button><button class="btn" onclick="sv(${i})">Save</button></div></div>`;
+document.body.appendChild(m);$("#et").value=dec(x.t);$("#ei").value=x.imp;$("#ec").value=x.c;$("#et").focus()}
+const cm=()=>{const m=$("#md");m&&m.remove()};
+function sv(i){const t=$("#et").value.trim();if(!t){toast("Title can't be empty");return}const x=S.tasks[i];x.t=clean(t);x.imp=+$("#ei").value;x.c=$("#ec").value;cm();toast("Task updated");R()}
+function resetAll(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}
 const score=x=>Math.round(x.imp*14+Math.max(0,30-x.due)*1.2+(4-x.eff)*3+(S.e-2)*(x.eff-2)*6);
 const col=s=>s>=85?"#ff4d6d":s>=65?"#ffb84d":"#16d6c4",lab=s=>s>=85?"URGENT":s>=65?"HIGH":"CHILL";
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
 const srt=()=>S.tasks.map((x,i)=>({...x,i})).sort((a,b)=>a.done-b.done||score(b)-score(a));
 const c=(t,b,s="s4")=>`<div class="card ${s}"><h3>${t}</h3>${b}</div>`;
 const go=p=>{location.hash=p};
-const tk=(n=99,f)=>srt().filter(x=>!f||x.c==f).slice(0,n).map(x=>{const s=score(x);return`<div class="task ${x.done?"done":""}" style="--k:${col(s)}" onclick="tog(${x.i})"><div class="chk"></div><b>${x.t}</b><span class="chip">${lab(s)} · ${s}</span></div>`}).join("");
+const tk=(n=99,f)=>srt().filter(x=>!f||x.c==f).slice(0,n).map(x=>{const s=score(x);return`<div class="task ${x.done?"done":""}" style="--k:${col(s)}" onclick="tog(${x.i})"><div class="chk"></div><b>${x.t}</b><span class="chip">${lab(s)} · ${s}</span><button class="ib" title="Edit" onclick="event.stopPropagation();ed(${x.i})">✏️</button><button class="ib" title="Delete" onclick="event.stopPropagation();del(${x.i})">🗑️</button></div>`}).join("");
 const fm=n=>{const H=Math.floor(n),M=Math.round((n-H)*60);return String(H).padStart(2,"0")+":"+String(M).padStart(2,"0")};
 const tl=()=>{let h=9;return srt().filter(x=>!x.done).map(x=>{const s=score(x),a=h,e=h+x.eff*.5+.5;h=e+.25;return`<div class="blk" style="--k:${col(s)}"><span>${x.t}</span><small>${fm(a)} – ${fm(e)}</small></div>`}).join("")||"All done 🎉"};
 const eb=()=>`<div class="eb">${["🔋 Low","⚡ Mid","🚀 High"].map((l,i)=>`<button class="${S.e==i+1?"on":""}" onclick="setE(${i+1})">${l}</button>`).join("")}</div><div class="sub" style="margin-top:10px">${["Easy wins first, hard tasks later","Balanced plan","Peak energy: deep work goes first!"][S.e-1]}</div>`;
@@ -89,24 +119,26 @@ const pct=()=>{const d=S.tasks.filter(x=>x.done).length;return[d,S.tasks.length,
 const ring=()=>{const[d,n,p]=pct();return`<div class="row"><div class="ring" style="--p:${p}%"><span>${p}%</span></div><div><div class="big">${d}/${n}</div><div class="sub">tasks done today</div></div></div>`};
 const bars=(v,l)=>{let s='<svg viewBox="0 0 700 200"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5ca8"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>';v.forEach((n,i)=>{const h=n*1.5,x=30+i*94;s+=`<rect x="${x}" y="${170-h}" width="54" height="${h}" rx="14" fill="url(#g)"/><text x="${x+27}" y="192" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">${l[i]}</text><text x="${x+27}" y="${162-h}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${n}</text>`});return s+"</svg>"};
 const D=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],V=[62,78,55,90,72,40,84];
-const add=txt=>{txt=txt.replace(/^(add|new|task|jodo|add karo)\s+/i,"").trim();if(!txt)return;const u=/urgent|jaldi|important/i.test(txt);S.tasks.push({t:txt.replace(/urgent|jaldi|important/ig,"").trim()||txt,imp:u?5:3,eff:2,due:u?3:20,done:0,c:"Work"});toast("Added: "+txt);R()};
+const add=txt=>{txt=txt.replace(/^(add|new|task|jodo|add karo)\s+/i,"").trim();if(!txt)return;const u=/urgent|jaldi|important/i.test(txt);S.tasks.push({t:clean(txt.replace(/urgent|jaldi|important/ig,"").trim()||txt),imp:u?5:3,eff:2,due:u?3:20,done:0,c:"Work"});toast("Added: "+txt);R()};
 const tog=i=>{const x=S.tasks[i];x.done=!x.done;if(x.done)gain(10);R()};
 const gain=n=>{const o=L();S.xp+=n;toast(L()>o?"🎉 Level up!":"+"+n+" XP")};
 const setE=n=>{S.e=n;R()};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function mic(){if(!SR){toast("Voice not supported here, type instead");return}const r=new SR(),m=$("#mic");r.lang="en-IN";m&&m.classList.add("on");r.onresult=e=>{const v=e.results[0][0].transcript;S.log.unshift(v);add(v)};r.onend=()=>m&&m.classList.remove("on");r.onerror=()=>toast("Mic blocked or unavailable");r.start()}
+function mic(){if(!SR){toast("Voice not supported here, type instead");return}const r=new SR(),m=$("#mic");r.lang="en-IN";m&&m.classList.add("on");r.onresult=e=>{const v=e.results[0][0].transcript;S.log.unshift(clean(v));add(v)};r.onend=()=>m&&m.classList.remove("on");r.onerror=()=>toast("Mic blocked or unavailable");r.start()}
 const inp=()=>`<div class="bar"><input id="in" placeholder="add meeting urgent" onkeydown="if(event.key=='Enter')ui()"><button class="btn mic" id="mic" onclick="mic()">🎤</button><button class="btn" onclick="ui()">Add</button></div>`;
 const ui=()=>{const i=$("#in");add(i.value)};
 let ft=null,left=1500;
 const orb=()=>`<div class="orb"><svg viewBox="0 0 120 120"><defs><linearGradient id="og"><stop offset="0" stop-color="#16d6c4"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(128,128,160,.25)" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#og)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><circle id="pl" cx="112" cy="60" r="7" fill="#ffb84d"/></svg><div class="t" id="tm">25:00</div></div><div style="text-align:center;margin-top:12px"><button class="btn" id="fb" onclick="foc()">${ft?"⏹ Stop":"▶ Start focus"}</button></div>`;
 function draw(){const t=$("#tm");if(!t)return;t.textContent=fm(left/60).replace(/^(\d+):(\d+)$/,(m,a,b)=>a+":"+b).slice(0,5);const m=Math.floor(left/60),s=left%60;t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");const f=1-left/1500,a=f*2*Math.PI;$("#arc").style.strokeDashoffset=326.7*(1-f);$("#pl").setAttribute("cx",60+52*Math.cos(a));$("#pl").setAttribute("cy",60+52*Math.sin(a))}
 function foc(){if(ft){clearInterval(ft);ft=null;left=1500;R();return}ft=setInterval(()=>{left--;draw();if(left<=0){clearInterval(ft);ft=null;left=1500;gain(25);R()}},1000);R()}
+const hero=()=>{const h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",p=S.tasks.filter(x=>!x.done),u=p.filter(x=>score(x)>=85).length;return`<div class="hero"><h2>${g} 👋</h2><p>You have ${p.length} pending task${p.length==1?"":"s"}${u?", "+u+" urgent":""}. ${S.e==3?"You're at peak energy: start with deep work!":S.e==1?"Low energy today: knock out quick wins first.":"Start with your top task below."}</p><div class="chips"><span>🔥 6 day streak</span><span>⭐ Level ${L()+1}</span><span>🎯 ${pct()[2]}% done</span><span>⚡ ${["Low","Mid","High"][S.e-1]} energy</span></div></div>`};
+const tip=()=>`<div class="tip">💡 <b>AI tip:</b> your best focus window is <b>${S.e==3?"09:00 – 12:00":S.e==1?"16:00 – 18:00":"10:00 – 12:00"}</b>. Split big tasks into 25-minute Focus Orbit sessions.</div><div class="dots">${D.map((d,i)=>`<i class="${V[i]>=70?"on":""}">${d[0]}</i>`).join("")}</div><div class="sub" style="margin-top:6px">Days above 70% focus this week</div>`;
 const hd=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
 const sw=k=>`<div class="sw ${S.pf[k]?"on":""}" onclick="S.pf.${k}^=1;if('${k}'=='theme')document.documentElement.dataset.theme=S.pf.theme?'dark':'light';R()"></div>`;
 const P={
-login:()=>`<div class="auth card"><div class="brand">${B}</div><p class="sub" style="margin-bottom:16px">Plan smarter. Focus deeper.</p><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="go('dash')">Sign in</button><p class="sub" style="margin-top:14px">New here? <a href="#register" style="color:var(--a)">Create account</a></p></div>`,
+login:()=>`<div class="auth card"><div class="brand">${B}</div><div style="font-size:44px;margin-bottom:4px">🧠✨</div><p class="sub" style="margin-bottom:12px">Plan smarter. Focus deeper.</p><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px"><span class="pill">🎯 Smart priority</span><span class="pill">⚡ Energy mode</span><span class="pill">🎤 Voice</span></div><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="go('dash')">Sign in</button><p class="sub" style="margin-top:14px">New here? <a href="#register" style="color:var(--a)">Create account</a></p></div>`,
 register:()=>`<div class="auth card"><div class="brand">${B}</div><p class="sub" style="margin-bottom:16px">Create your free account</p><input placeholder="Full name"><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="go('dash')">Get started</button><p class="sub" style="margin-top:14px">Have an account? <a href="#login" style="color:var(--a)">Sign in</a></p></div>`,
-dash:()=>{const n=srt().find(x=>!x.done);return hd("Dashboard","Your smart plan for today 👋")+`<div class="grid">${c("Focus Score",ring())}${c("Next Best Task",`<div style="font-size:18px;font-weight:700">${n?n.t:"All done 🎉"}</div><div class="sub">${n?"AI score "+score(n):""}</div><div class="sub">🔥 6 day streak</div>`)}${c("Level",lv())}${c("Energy Mode",eb(),"s5")}${c("Top Tasks",tk(4),"s7")}${c("Today's Time Blocks",tl(),"s5")}${c("Weekly Productivity",bars(V,D),"s7")}</div>`},
+dash:()=>{const n=srt().find(x=>!x.done);return hero()+`<div class="grid">${c("Focus Score",ring())}${c("Next Best Task",`<div style="font-size:18px;font-weight:700">${n?n.t:"All done 🎉"}</div><div class="sub">${n?"AI score "+score(n):""}</div><div class="sub">🔥 6 day streak</div>`)}${c("Level",lv())}${c("Energy Mode",eb()+tip(),"s5")}${c("Top Tasks",tk(4),"s7")}${c("Today's Time Blocks",tl(),"s5")}${c("Weekly Productivity",bars(V,D),"s7")}</div>`},
 tasks:()=>hd("Tasks","Sorted by AI priority score")+`<div class="grid">${c("All Tasks",inp()+tk(),"s12")}</div>`,
 planner:()=>hd("Planner","Auto time blocks based on your energy")+`<div class="grid">${c("Energy Mode",eb(),"s5")}${c("Your Day",tl(),"s7")}</div>`,
 calendar:()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h=D.map(x=>`<div class="h">${x.slice(0,2)}</div>`).join("");h=["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<div class="h">${x}</div>`).join("");for(let i=0;i<f;i++)h+="<div style='border:0'></div>";for(let i=1;i<=n;i++)h+=`<div class="${i==d.getDate()?"td":""}">${i}${i%3==0||i==d.getDate()?"<i></i>":""}</div>`;return hd("Calendar",d.toLocaleString("en",{month:"long",year:"numeric"}))+`<div class="grid">${c("Month View",`<div class="cal">${h}</div>`,"s12")}</div>`},
@@ -118,14 +150,15 @@ alerts:()=>hd("Notifications","Smart reminders")+`<div class="grid">${c("Inbox",
 badges:()=>hd("Achievements","Earn XP to unlock badges")+`<div class="grid">${[["🌱","First Step",10],["🔥","On Fire",50],["⚡","Energy Pro",100],["🪐","Orbit Master",200],["🏆","Champion",300],["👑","Legend",500]].map(b=>`<div class="card s4 bdg ${S.xp>=b[2]?"":"lk"}"><span>${b[0]}</span><b>${b[1]}</b><div class="sub">${b[2]} XP</div></div>`).join("")}${c("Progress",lv(),"s12")}</div>`,
 plans:()=>hd("Plans","Choose what fits you")+`<div class="grid">${[["Free","₹0","5 tasks/day · basic AI · web only"],["Pro","₹199","Unlimited tasks · Energy AI · voice · analytics"],["Team","₹499","Everything in Pro · shared planner · 10 members"]].map((p,i)=>`<div class="card s4 plan ${i==1?"pro":""}"><h3>${p[0]}</h3><div class="big">${p[1]}</div><p class="sub">${p[2]}</p><button class="btn" onclick="toast('${p[0]} selected (demo)')">${i?"Choose":"Current"}</button></div>`).join("")}</div>`,
 profile:()=>hd("Profile","Your account")+`<div class="grid">${c("You",`<div style="text-align:center"><div style="font-size:64px">🧑‍🚀</div><b>SmartTask Member</b><div class="sub">Free plan</div></div>`,"s5")}${c("Stats",`<div class="li">Level<b>${L()+1}</b></div><div class="li">XP<b>${S.xp}</b></div><div class="li">Tasks done<b>${pct()[0]}</b></div><div class="li">Streak<b>🔥 6 days</b></div>`,"s7")}</div>`,
-prefs:()=>hd("Settings","Make it yours")+`<div class="grid">${c("Preferences",`<div class="li">Dark theme${sw("theme")}</div><div class="li">Deadline alerts${sw("n1")}</div><div class="li">Focus reminders${sw("n2")}</div><div class="li">Weekly report email${sw("n3")}</div><div class="li">Voice language<select style="width:130px;flex:none"><option>English</option><option>हिंदी</option></select></div>`,"s12")}</div>`,
+prefs:()=>hd("Settings","Make it yours")+`<div class="grid">${c("Preferences",`<div class="li">Dark theme${sw("theme")}</div><div class="li">Deadline alerts${sw("n1")}</div><div class="li">Focus reminders${sw("n2")}</div><div class="li">Weekly report email${sw("n3")}</div><div class="li">Reset all saved data<button class="pill" onclick="resetAll()">Reset</button></div><div class="li">Voice language<select style="width:130px;flex:none"><option>English</option><option>हिंदी</option></select></div>`,"s12")}</div>`,
 help:()=>hd("Help","Quick answers")+`<div class="grid">${c("FAQ",[["How is priority decided?","Score = importance, deadline urgency, effort and your energy level."],["How does voice work?","Tap 🎤 and say 'add report urgent'. Works best in Chrome."],["What is Energy Mode?","Hard tasks are scheduled when your energy is high, easy ones when low."],["How do I earn XP?","+10 per task, +25 per focus session."]].map(f=>`<details><summary>${f[0]}</summary><p class="sub">${f[1]}</p></details>`).join(""),"s12")}</div>`};
-function R(){const p=location.hash.slice(1)||"login",pub=p=="login"||p=="register";
+function R(){save();const p=location.hash.slice(1)||"login",pub=p=="login"||p=="register";
 $("#nav").style.display=pub?"none":"";
-$("#nav").innerHTML=`<div class="brand lg">${B}</div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==p?"on":""}"><span>${n[1]}</span>${n[2]}</a>`).join("");
+$("#nav").innerHTML=`<div class="lgw"><div class="lgo">✓</div><div class="brand" style="margin:0">${B}</div></div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==p?"on":""}"><span>${n[1]}</span>${n[2]}</a>`).join("");
 $("#v").innerHTML=(P[p]||P.dash)()+(pub?"":`<footer>Built with AI-driven prioritization${SIG}</footer>`);
 if(p=="focus")draw()}
-addEventListener("hashchange",()=>{R();scrollTo(0,0)});R();
+const pgA=()=>{const v=$("#v");v.classList.add("pg");setTimeout(()=>v.classList.remove("pg"),800)};
+addEventListener("hashchange",()=>{R();pgA();scrollTo(0,0)});R();pgA();
 </script>
 </body>
 </html>
