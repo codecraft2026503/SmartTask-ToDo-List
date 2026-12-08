@@ -1,7 +1,41 @@
+# Secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+google-services.json
+
+# Python / Flask
+venv/
 .venv/
 __pycache__/
 *.pyc
+*.db
+*.sqlite
+*.sqlite3
+instance/
+.pytest_cache/
+
+# Node / Web
 node_modules/
+
+# Flutter / Android
 build/
 .dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+*.iml
+.gradle/
+.idea/
+*.apk
+*.aab
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

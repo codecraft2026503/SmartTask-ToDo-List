@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartTask-AI</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ff;--card:rgba(255,255,255,.74);--tx:#1d1b3a;--mut:#6d6a8f;--bd:rgba(120,90,255,.18);--a:#7c5cff;--b:#ff5ca8;--c:#16d6c4;--d:#ffb84d;--glow:rgba(124,92,255,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b24;--card:rgba(32,26,70,.66);--tx:#f3f0ff;--mut:#a29fc9;--bd:rgba(160,140,255,.22);--glow:rgba(124,92,255,.4)}}
+:root[data-theme="dark"]{--bg:#0e0b24;--card:rgba(32,26,70,.66);--tx:#f3f0ff;--mut:#a29fc9;--bd:rgba(160,140,255,.22);--glow:rgba(124,92,255,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 15% 10%,var(--a),transparent 70%),radial-gradient(35% 30% at 90% 20%,var(--b),transparent 70%),radial-gradient(40% 35% at 60% 95%,var(--c),transparent 70%);opacity:.28;filter:blur(30px)}
+.app{display:flex;min-height:100vh}
+aside{width:228px;padding:16px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto;flex:none;border-right:1px solid var(--bd);background:var(--card);backdrop-filter:blur(16px)}
+aside a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;color:var(--tx);text-decoration:none;font-size:14px;margin-bottom:3px}
+aside a:hover{background:var(--glow)}aside a.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:700}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 6px 14px}
+main{flex:1;padding:20px;min-width:0;max-width:1100px;margin:auto}
+@media(max-width:800px){.app{flex-direction:column}aside{width:100%;height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px;z-index:5;border-right:0;border-bottom:1px solid var(--bd)}aside a{white-space:nowrap;margin:0}.lg{display:none}}
+h1{margin:0;font-size:26px;letter-spacing:-.5px}.sub{color:var(--mut);font-size:14px;margin:3px 0 0}
+.grid{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:22px;padding:16px;box-shadow:0 10px 40px var(--glow)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}
+@media(max-width:800px){.s3,.s4,.s5,.s6,.s7{grid-column:span 12}}
+h3{margin:0 0 12px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.big{font-size:32px;font-weight:800}
+.ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:conic-gradient(var(--c) var(--p,0%),rgba(128,128,160,.2) 0);flex:none}.ring span{background:var(--bg);width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+.row{display:flex;align-items:center;gap:14px}
+.bar{display:flex;gap:10px;margin-bottom:12px}
+input,select{flex:1;min-width:0;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:14px;padding:12px;font-size:15px;outline:none;width:100%}
+select option{color:#000}input:focus{border-color:var(--a)}
+.btn{border:0;border-radius:14px;padding:12px 18px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));font-size:15px}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;color:var(--tx)}
+.mic{width:50px;height:50px;padding:0;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--a));font-size:20px}.mic.on{animation:pu 1s infinite}
+@keyframes pu{50%{transform:scale(1.12);box-shadow:0 0 0 14px rgba(22,214,196,.15)}}
+.task{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;margin-bottom:8px;border:1px solid var(--bd);border-left:6px solid var(--k);cursor:pointer}
+.task.done{opacity:.45;text-decoration:line-through}.task b{flex:1;font-weight:600}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff;background:var(--k);white-space:nowrap}
+.chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--k);flex:none}.done .chk{background:var(--k)}
+.blk{border-radius:14px;padding:10px 12px;margin-bottom:8px;color:#fff;font-size:14px;display:flex;justify-content:space-between;gap:8px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 55%,#000))}.blk small{opacity:.85}
+.eb{display:flex;gap:8px}.eb button{flex:1;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:14px;padding:10px 4px;cursor:pointer;font-size:13px}.eb button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.orb{position:relative;width:150px;height:150px;margin:auto}.orb svg{width:150px;height:150px;transform:rotate(-90deg)}.orb .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:28px}
+.xpb{height:10px;border-radius:99px;background:rgba(128,128,160,.25);overflow:hidden;margin-top:10px}.xpb i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--a),var(--b));transition:.5s}
+svg{width:100%;height:auto;display:block}
+.auth{max-width:400px;margin:8vh auto;text-align:center}.auth input{margin-bottom:10px}.auth .brand{font-size:32px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal div{padding:10px 0;border-radius:12px;font-size:14px;border:1px solid var(--bd);position:relative}.cal .h{border:0;color:var(--mut);font-size:12px}.cal .td{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800}.cal i{position:absolute;bottom:3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+.bdg{text-align:center;padding:14px;border-radius:18px;border:1px solid var(--bd)}.bdg.lk{opacity:.35;filter:grayscale(1)}.bdg span{font-size:34px;display:block}
+.sw{width:46px;height:26px;border-radius:99px;background:rgba(128,128,160,.4);position:relative;cursor:pointer;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--c)}.sw.on::after{left:23px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.plan{text-align:center}.plan .big{margin:6px 0}.plan.pro{outline:2px solid var(--a)}
+details{padding:12px 0;border-bottom:1px solid var(--bd)}summary{cursor:pointer;font-weight:600}
+.donut{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut span{background:var(--bg);width:100px;height:100px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:20}.toast.show{opacity:1}
+footer{text-align:center;color:var(--mut);font-size:12px;margin:24px 0 8px}
+</style>
+</head>
+<body>
+<div class="app"><aside id="nav"></aside><main id="v"></main></div>
+<div class="toast" id="toast"></div>
+<script>
+/* hidden owner signature: replace the base64 below with your own name's base64 */
+const O=(()=>{try{return atob("WU9VUl9OQU1F")}catch(e){return""}})();
+const zw=s=>[...s].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0").replace(/0/g,"\u200b").replace(/1/g,"\u200c")).join("\u200d");
+const SIG=zw(O),B="SmartTask-AI"+SIG;
+document.title=B;document.body.setAttribute("data-k",btoa(unescape(encodeURIComponent(O))).split("").reverse().join(""));
+const $=s=>document.querySelector(s);
+const S={e:2,xp:0,log:[],tasks:[
+{t:"Finish project report",imp:5,eff:3,due:6,done:0,c:"Work"},{t:"Team meeting prep",imp:4,eff:1,due:3,done:0,c:"Work"},
+{t:"Gym workout",imp:3,eff:2,due:12,done:0,c:"Health"},{t:"Reply to emails",imp:2,eff:1,due:8,done:1,c:"Work"},
+{t:"Revise chapter 4",imp:4,eff:3,due:20,done:0,c:"Study"},{t:"Plan next week",imp:3,eff:2,due:30,done:0,c:"Home"}],
+cats:{Work:"#7c5cff",Health:"#16d6c4",Study:"#ff5ca8",Home:"#ffb84d"},
+nt:[["🔔","Report deadline in 6 hours",1],["⚡","Peak focus time starts at 10:00",1],["🏆","You're 40 XP from the next level",0],["🎙️","Voice command added 2 tasks",0]],
+pf:{theme:0,n1:1,n2:1,n3:0}};
+const NAV=[["login","🔐","Login"],["register","📝","Register"],["dash","🏠","Dashboard"],["tasks","✅","Tasks"],["planner","🗓️","Planner"],["calendar","📅","Calendar"],["voice","🎤","Voice Assistant"],["focus","🪐","Focus Orbit"],["analytics","📊","Analytics"],["cats","🗂️","Categories"],["alerts","🔔","Notifications"],["badges","🏆","Achievements"],["plans","💎","Plans"],["profile","🧑‍🚀","Profile"],["prefs","⚙️","Settings"],["help","❓","Help"]];
+const score=x=>Math.round(x.imp*14+Math.max(0,30-x.due)*1.2+(4-x.eff)*3+(S.e-2)*(x.eff-2)*6);
+const col=s=>s>=85?"#ff4d6d":s>=65?"#ffb84d":"#16d6c4",lab=s=>s>=85?"URGENT":s>=65?"HIGH":"CHILL";
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
+const srt=()=>S.tasks.map((x,i)=>({...x,i})).sort((a,b)=>a.done-b.done||score(b)-score(a));
+const c=(t,b,s="s4")=>`<div class="card ${s}"><h3>${t}</h3>${b}</div>`;
+const go=p=>{location.hash=p};
+const tk=(n=99,f)=>srt().filter(x=>!f||x.c==f).slice(0,n).map(x=>{const s=score(x);return`<div class="task ${x.done?"done":""}" style="--k:${col(s)}" onclick="tog(${x.i})"><div class="chk"></div><b>${x.t}</b><span class="chip">${lab(s)} · ${s}</span></div>`}).join("");
+const fm=n=>{const H=Math.floor(n),M=Math.round((n-H)*60);return String(H).padStart(2,"0")+":"+String(M).padStart(2,"0")};
+const tl=()=>{let h=9;return srt().filter(x=>!x.done).map(x=>{const s=score(x),a=h,e=h+x.eff*.5+.5;h=e+.25;return`<div class="blk" style="--k:${col(s)}"><span>${x.t}</span><small>${fm(a)} – ${fm(e)}</small></div>`}).join("")||"All done 🎉"};
+const eb=()=>`<div class="eb">${["🔋 Low","⚡ Mid","🚀 High"].map((l,i)=>`<button class="${S.e==i+1?"on":""}" onclick="setE(${i+1})">${l}</button>`).join("")}</div><div class="sub" style="margin-top:10px">${["Easy wins first, hard tasks later","Balanced plan","Peak energy: deep work goes first!"][S.e-1]}</div>`;
+const TT=["Starter","Planner","Achiever","Focus Master","Legend"],L=()=>Math.floor(S.xp/100);
+const lv=()=>`<div class="big" style="font-size:24px">Lv ${L()+1} · ${TT[Math.min(L(),4)]}</div><div class="xpb"><i style="width:${S.xp%100}%"></i></div><div class="sub">${S.xp%100} / 100 XP</div>`;
+const pct=()=>{const d=S.tasks.filter(x=>x.done).length;return[d,S.tasks.length,Math.round(d/S.tasks.length*100)]};
+const ring=()=>{const[d,n,p]=pct();return`<div class="row"><div class="ring" style="--p:${p}%"><span>${p}%</span></div><div><div class="big">${d}/${n}</div><div class="sub">tasks done today</div></div></div>`};
+const bars=(v,l)=>{let s='<svg viewBox="0 0 700 200"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5ca8"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>';v.forEach((n,i)=>{const h=n*1.5,x=30+i*94;s+=`<rect x="${x}" y="${170-h}" width="54" height="${h}" rx="14" fill="url(#g)"/><text x="${x+27}" y="192" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">${l[i]}</text><text x="${x+27}" y="${162-h}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${n}</text>`});return s+"</svg>"};
+const D=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],V=[62,78,55,90,72,40,84];
+const add=txt=>{txt=txt.replace(/^(add|new|task|jodo|add karo)\s+/i,"").trim();if(!txt)return;const u=/urgent|jaldi|important/i.test(txt);S.tasks.push({t:txt.replace(/urgent|jaldi|important/ig,"").trim()||txt,imp:u?5:3,eff:2,due:u?3:20,done:0,c:"Work"});toast("Added: "+txt);R()};
+const tog=i=>{const x=S.tasks[i];x.done=!x.done;if(x.done)gain(10);R()};
+const gain=n=>{const o=L();S.xp+=n;toast(L()>o?"🎉 Level up!":"+"+n+" XP")};
+const setE=n=>{S.e=n;R()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function mic(){if(!SR){toast("Voice not supported here, type instead");return}const r=new SR(),m=$("#mic");r.lang="en-IN";m&&m.classList.add("on");r.onresult=e=>{const v=e.results[0][0].transcript;S.log.unshift(v);add(v)};r.onend=()=>m&&m.classList.remove("on");r.onerror=()=>toast("Mic blocked or unavailable");r.start()}
+const inp=()=>`<div class="bar"><input id="in" placeholder="add meeting urgent" onkeydown="if(event.key=='Enter')ui()"><button class="btn mic" id="mic" onclick="mic()">🎤</button><button class="btn" onclick="ui()">Add</button></div>`;
+const ui=()=>{const i=$("#in");add(i.value)};
+let ft=null,left=1500;
+const orb=()=>`<div class="orb"><svg viewBox="0 0 120 120"><defs><linearGradient id="og"><stop offset="0" stop-color="#16d6c4"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(128,128,160,.25)" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#og)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><circle id="pl" cx="112" cy="60" r="7" fill="#ffb84d"/></svg><div class="t" id="tm">25:00</div></div><div style="text-align:center;margin-top:12px"><button class="btn" id="fb" onclick="foc()">${ft?"⏹ Stop":"▶ Start focus"}</button></div>`;
+function draw(){const t=$("#tm");if(!t)return;t.textContent=fm(left/60).replace(/^(\d+):(\d+)$/,(m,a,b)=>a+":"+b).slice(0,5);const m=Math.floor(left/60),s=left%60;t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");const f=1-left/1500,a=f*2*Math.PI;$("#arc").style.strokeDashoffset=326.7*(1-f);$("#pl").setAttribute("cx",60+52*Math.cos(a));$("#pl").setAttribute("cy",60+52*Math.sin(a))}
+function foc(){if(ft){clearInterval(ft);ft=null;left=1500;R();return}ft=setInterval(()=>{left--;draw();if(left<=0){clearInterval(ft);ft=null;left=1500;gain(25);R()}},1000);R()}
+const hd=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const sw=k=>`<div class="sw ${S.pf[k]?"on":""}" onclick="S.pf.${k}^=1;if('${k}'=='theme')document.documentElement.dataset.theme=S.pf.theme?'dark':'light';R()"></div>`;
+const P={
+login:()=>`<div class="auth card"><div class="brand">${B}</div><p class="sub" style="margin-bottom:16px">Plan smarter. Focus deeper.</p><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="go('dash')">Sign in</button><p class="sub" style="margin-top:14px">New here? <a href="#register" style="color:var(--a)">Create account</a></p></div>`,
+register:()=>`<div class="auth card"><div class="brand">${B}</div><p class="sub" style="margin-bottom:16px">Create your free account</p><input placeholder="Full name"><input placeholder="Email"><input type="password" placeholder="Password"><button class="btn" style="width:100%" onclick="go('dash')">Get started</button><p class="sub" style="margin-top:14px">Have an account? <a href="#login" style="color:var(--a)">Sign in</a></p></div>`,
+dash:()=>{const n=srt().find(x=>!x.done);return hd("Dashboard","Your smart plan for today 👋")+`<div class="grid">${c("Focus Score",ring())}${c("Next Best Task",`<div style="font-size:18px;font-weight:700">${n?n.t:"All done 🎉"}</div><div class="sub">${n?"AI score "+score(n):""}</div><div class="sub">🔥 6 day streak</div>`)}${c("Level",lv())}${c("Energy Mode",eb(),"s5")}${c("Top Tasks",tk(4),"s7")}${c("Today's Time Blocks",tl(),"s5")}${c("Weekly Productivity",bars(V,D),"s7")}</div>`},
+tasks:()=>hd("Tasks","Sorted by AI priority score")+`<div class="grid">${c("All Tasks",inp()+tk(),"s12")}</div>`,
+planner:()=>hd("Planner","Auto time blocks based on your energy")+`<div class="grid">${c("Energy Mode",eb(),"s5")}${c("Your Day",tl(),"s7")}</div>`,
+calendar:()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h=D.map(x=>`<div class="h">${x.slice(0,2)}</div>`).join("");h=["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<div class="h">${x}</div>`).join("");for(let i=0;i<f;i++)h+="<div style='border:0'></div>";for(let i=1;i<=n;i++)h+=`<div class="${i==d.getDate()?"td":""}">${i}${i%3==0||i==d.getDate()?"<i></i>":""}</div>`;return hd("Calendar",d.toLocaleString("en",{month:"long",year:"numeric"}))+`<div class="grid">${c("Month View",`<div class="cal">${h}</div>`,"s12")}</div>`},
+voice:()=>hd("Voice Assistant","Speak to add tasks hands-free")+`<div class="grid">${c("Tap & Speak",`<div style="text-align:center"><button class="btn mic" id="mic" onclick="mic()" style="width:96px;height:96px;font-size:40px">🎤</button><p class="sub">Try: "add meeting urgent"</p></div>`,"s5")}${c("What I heard",S.log.length?S.log.map(x=>`<div class="li">🗣️ ${x}</div>`).join(""):"<p class='sub'>Nothing yet</p>","s7")}${c("Commands",`<div class="li">add &lt;task&gt;</div><div class="li">add &lt;task&gt; urgent → top priority</div><div class="li">jodo &lt;task&gt; (Hinglish works)</div>`,"s12")}</div>`,
+focus:()=>hd("Focus Orbit","25 minutes of deep work = +25 XP")+`<div class="grid">${c("Timer",orb(),"s6")}${c("Level",lv(),"s6")}</div>`,
+analytics:()=>{const g=Object.keys(S.cats),t=S.tasks.length;let a=0;const cg=g.map(k=>{const p=S.tasks.filter(x=>x.c==k).length/t*100,s=`${S.cats[k]} ${a}% ${a+p}%`;a+=p;return s}).join(",");return hd("Analytics","How productive were you?")+`<div class="grid">${c("Weekly Productivity",bars(V,D),"s7")}${c("By Category",`<div class="donut" style="background:conic-gradient(${cg})"><span>${t} tasks</span></div>`+g.map(k=>`<div class="li"><span style="color:${S.cats[k]}">● ${k}</span><b>${S.tasks.filter(x=>x.c==k).length}</b></div>`).join(""),"s5")}${c("Avg Score",`<div class="big">${Math.round(V.reduce((a,b)=>a+b)/7)}%</div>`,"s4")}${c("Best Day",`<div class="big">Thu</div>`,"s4")}${c("Focus Hours",`<div class="big">18.5h</div>`,"s4")}</div>`},
+cats:()=>hd("Categories","Group your tasks")+`<div class="grid">${Object.keys(S.cats).map(k=>c(k,`<div class="big" style="color:${S.cats[k]}">${S.tasks.filter(x=>x.c==k).length}</div><div class="sub">tasks</div>`,"s3")).join("")}${c("Tasks by category",Object.keys(S.cats).map(k=>`<div class="li"><b style="color:${S.cats[k]}">${k}</b><span class="sub">${S.tasks.filter(x=>x.c==k).map(x=>x.t).join(", ")||"—"}</span></div>`).join(""),"s12")}</div>`,
+alerts:()=>hd("Notifications","Smart reminders")+`<div class="grid">${c("Inbox",S.nt.map((n,i)=>`<div class="li" style="opacity:${n[2]?.5:1}"><span>${n[0]} ${n[1]}</span><button class="pill" onclick="S.nt[${i}][2]^=1;R()">${n[2]?"Unread":"Mark read"}</button></div>`).join(""),"s12")}</div>`,
+badges:()=>hd("Achievements","Earn XP to unlock badges")+`<div class="grid">${[["🌱","First Step",10],["🔥","On Fire",50],["⚡","Energy Pro",100],["🪐","Orbit Master",200],["🏆","Champion",300],["👑","Legend",500]].map(b=>`<div class="card s4 bdg ${S.xp>=b[2]?"":"lk"}"><span>${b[0]}</span><b>${b[1]}</b><div class="sub">${b[2]} XP</div></div>`).join("")}${c("Progress",lv(),"s12")}</div>`,
+plans:()=>hd("Plans","Choose what fits you")+`<div class="grid">${[["Free","₹0","5 tasks/day · basic AI · web only"],["Pro","₹199","Unlimited tasks · Energy AI · voice · analytics"],["Team","₹499","Everything in Pro · shared planner · 10 members"]].map((p,i)=>`<div class="card s4 plan ${i==1?"pro":""}"><h3>${p[0]}</h3><div class="big">${p[1]}</div><p class="sub">${p[2]}</p><button class="btn" onclick="toast('${p[0]} selected (demo)')">${i?"Choose":"Current"}</button></div>`).join("")}</div>`,
+profile:()=>hd("Profile","Your account")+`<div class="grid">${c("You",`<div style="text-align:center"><div style="font-size:64px">🧑‍🚀</div><b>SmartTask Member</b><div class="sub">Free plan</div></div>`,"s5")}${c("Stats",`<div class="li">Level<b>${L()+1}</b></div><div class="li">XP<b>${S.xp}</b></div><div class="li">Tasks done<b>${pct()[0]}</b></div><div class="li">Streak<b>🔥 6 days</b></div>`,"s7")}</div>`,
+prefs:()=>hd("Settings","Make it yours")+`<div class="grid">${c("Preferences",`<div class="li">Dark theme${sw("theme")}</div><div class="li">Deadline alerts${sw("n1")}</div><div class="li">Focus reminders${sw("n2")}</div><div class="li">Weekly report email${sw("n3")}</div><div class="li">Voice language<select style="width:130px;flex:none"><option>English</option><option>हिंदी</option></select></div>`,"s12")}</div>`,
+help:()=>hd("Help","Quick answers")+`<div class="grid">${c("FAQ",[["How is priority decided?","Score = importance, deadline urgency, effort and your energy level."],["How does voice work?","Tap 🎤 and say 'add report urgent'. Works best in Chrome."],["What is Energy Mode?","Hard tasks are scheduled when your energy is high, easy ones when low."],["How do I earn XP?","+10 per task, +25 per focus session."]].map(f=>`<details><summary>${f[0]}</summary><p class="sub">${f[1]}</p></details>`).join(""),"s12")}</div>`};
+function R(){const p=location.hash.slice(1)||"login",pub=p=="login"||p=="register";
+$("#nav").style.display=pub?"none":"";
+$("#nav").innerHTML=`<div class="brand lg">${B}</div>`+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]==p?"on":""}"><span>${n[1]}</span>${n[2]}</a>`).join("");
+$("#v").innerHTML=(P[p]||P.dash)()+(pub?"":`<footer>Built with AI-driven prioritization${SIG}</footer>`);
+if(p=="focus")draw()}
+addEventListener("hashchange",()=>{R();scrollTo(0,0)});R();
+</script>
+</body>
+</html>
