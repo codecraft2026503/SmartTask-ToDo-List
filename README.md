@@ -47,17 +47,6 @@ The web dashboard has **16 pages**: Login, Register, Dashboard, Tasks, Planner, 
 
 ---
 
-## 🖼️ Screenshots
-
-> Add your screenshots to `docs/screenshots/` and link them here.
-
-<!--
-![Dashboard](docs/screenshots/dashboard.png)
-![Tasks](docs/screenshots/tasks.png)
--->
-
----
-
 ## 🏗️ Architecture
 
 ```
